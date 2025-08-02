@@ -1,0 +1,147 @@
+package com.nomansoftech.entities;
+
+
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.time.LocalDateTime; // Recommended for modern date/time handling
+
+/**
+ * Represents an order placed by a user with a shop owner (customer).
+ * This entity maps to the 'customerorder' table in the database.
+ */
+@Entity
+@Table(name = "customerorder") // Explicitly maps to the 'customerorder' table
+public class CustomerOrder {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incrementing primary key
+    @Column(name = "orderId") // Maps to the 'orderId' column in the DB
+    private Integer orderId;
+
+    // Foreign key to the 'Customer' entity (your shop owner)
+    // For a proper JPA relationship, you'd use @ManyToOne and link to the Customer entity.
+    // For simplicity, we are keeping it as a direct ID reference for now.
+    @Column(name = "customerId", nullable = false) // Maps to the 'customerId' column in the DB
+    private Integer customerId;
+
+    // Foreign key to the 'User' entity (the person who placed the order)
+    // Similar to customerId, this would typically be a @ManyToOne relationship.
+    @Column(name = "userId", nullable = false) // Maps to the 'userId' column in the DB
+    private Integer userId;
+
+    @Column(name = "orderDate", nullable = false) // Date and time when the order was placed
+    private LocalDateTime orderDate;
+
+    @Column(name = "orderStatus", length = 50, nullable = false) // Current status of the order (e.g., "PENDING", "DELIVERED")
+    private String orderStatus;
+
+    @Column(name = "totalAmount", precision = 10, scale = 2, nullable = false) // Total monetary value of the order
+    private Double totalAmount; // Using Double, but BigDecimal is recommended for currency
+
+    @Column(name = "deliveryAddress", length = 255, nullable = false) // Full delivery address for the order
+    private String deliveryAddress;
+
+    // --- Constructors ---
+
+    /**
+     * Default constructor required by JPA.
+     */
+    public CustomerOrder() {
+    }
+
+    /**
+     * Constructor for creating a new CustomerOrder with initial details.
+     * The orderId is auto-generated and should not be passed here.
+     *
+     * @param customerId The ID of the shop owner (Customer).
+     * @param userId The ID of the user who placed the order.
+     * @param orderDate The date and time the order was placed.
+     * @param orderStatus The initial status of the order.
+     * @param totalAmount The total amount of the order.
+     * @param deliveryAddress The delivery address for the order.
+     */
+    public CustomerOrder(Integer customerId, Integer userId, LocalDateTime orderDate, String orderStatus, Double totalAmount, String deliveryAddress) {
+        this.customerId = customerId;
+        this.userId = userId;
+        this.orderDate = orderDate;
+        this.orderStatus = orderStatus;
+        this.totalAmount = totalAmount;
+        this.deliveryAddress = deliveryAddress;
+    }
+
+    // --- Getters and Setters ---
+
+    public Integer getOrderId() {
+        return orderId;
+    }
+
+    public void setOrderId(Integer orderId) {
+        this.orderId = orderId;
+    }
+
+    public Integer getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(Integer customerId) {
+        this.customerId = customerId;
+    }
+
+    public Integer getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Integer userId) {
+        this.userId = userId;
+    }
+
+    public LocalDateTime getOrderDate() {
+        return orderDate;
+    }
+
+    public void setOrderDate(LocalDateTime orderDate) {
+        this.orderDate = orderDate;
+    }
+
+    public String getOrderStatus() {
+        return orderStatus;
+    }
+
+    public void setOrderStatus(String orderStatus) {
+        this.orderStatus = orderStatus;
+    }
+
+    public Double getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(Double totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public String getDeliveryAddress() {
+        return deliveryAddress;
+    }
+
+    public void setDeliveryAddress(String deliveryAddress) {
+        this.deliveryAddress = deliveryAddress;
+    }
+
+    @Override
+    public String toString() {
+        return "CustomerOrder{" +
+               "orderId=" + orderId +
+               ", customerId=" + customerId +
+               ", userId=" + userId +
+               ", orderDate=" + orderDate +
+               ", orderStatus='" + orderStatus + '\'' +
+               ", totalAmount=" + totalAmount +
+               ", deliveryAddress='" + deliveryAddress + '\'' +
+               '}';
+    }
+}

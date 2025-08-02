@@ -1,0 +1,41 @@
+package com.nomansoftech.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.nomansoftech.entities.Customer;
+import com.nomansoftech.entities.Order;
+import com.nomansoftech.entities.OrderItem;
+import com.nomansoftech.entities.ProductSummary;
+
+public interface CustomerRepository extends JpaRepository<Customer, Integer> {
+	
+	 @Query("SELECT o FROM UserOrders o WHERE o.userId = :userId")
+	    List<Order> findAllOrders(@Param("customerId") int customerId);
+
+	    @Query("SELECT i FROM  userorderitems i WHERE i.orderId = :orderId")
+	    List<OrderItem> findOrderItemsByOrderId(@Param("orderId") int orderId);
+
+	    @Modifying
+	    @Transactional
+	    @Query("UPDATE UserOrders o SET o.orderStatus = :status WHERE o.orderId = :orderId")
+	    int updateOrderStatus(@Param("orderId") int orderId, @Param("status") String status);
+
+
+	 @Query("SELECT s FROM ProductSummary s WHERE s.userId = :userId AND MONTH(s.date) = MONTH(CURRENT_DATE) AND YEAR(s.date) = YEAR(CURRENT_DATE)")
+	    List<ProductSummary> findMonthlyByConsumerId(@Param("userId") int userId);
+
+	    @Query("SELECT s FROM ProductSummary s WHERE s.userId = :userId AND YEAR(s.date) = YEAR(CURRENT_DATE)")
+	    List<ProductSummary> findYearlyByConsumerId(@Param("userId") int userId);
+
+	    @Query("SELECT s FROM ProductSummary s WHERE MONTH(s.date) = MONTH(CURRENT_DATE) AND YEAR(s.date) = YEAR(CURRENT_DATE)")
+	    List<ProductSummary> findMonthlyForAll();
+
+	    @Query("SELECT s FROM ProductSummary s WHERE YEAR(s.date) = YEAR(CURRENT_DATE)")
+	    List<ProductSummary> findYearlyForAll();
+}

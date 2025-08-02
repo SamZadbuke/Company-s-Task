@@ -1,0 +1,97 @@
+<!-- res/values/themes.xml -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme -->
+    <style name="Theme.KeycloakQRLogin" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/primary_color</item>
+        <item name="colorPrimaryVariant">@color/primary_dark_color</item>
+        <item name="colorOnPrimary">@color/white</item>
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/accent_color</item>
+        <item name="colorSecondaryVariant">@color/accent_dark_color</item>
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Status bar color -->
+        <item name="android:statusBarColor">@color/status_bar_color</item>
+
+        <!-- Background colors -->
+        <item name="android:windowBackground">@color/background_color</item>
+        <item name="colorSurface">@color/surface_color</item>
+        <item name="colorOnSurface">@color/text_color</item>
+
+        <!-- Text colors -->
+        <item name="android:textColorPrimary">@color/text_color</item>
+        <item name="android:textColorSecondary">@color/text_secondary_color</item>
+        <item name="android:textColorHint">@color/text_hint_color</item>
+
+        <!-- Button colors -->
+        <item name="colorButtonNormal">@color/button_primary_color</item>
+        <item name="android:colorButtonNormal">@color/button_primary_color</item>
+
+        <!-- Material Design 3 colors -->
+        <item name="colorError">@color/error_color</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- Customize the action bar -->
+        <item name="actionBarStyle">@style/ActionBarStyle</item>
+    </style>
+
+    <!-- Login Activity Theme -->
+    <style name="Theme.KeycloakQRLogin.Login" parent="Theme.KeycloakQRLogin">
+        <item name="android:windowBackground">@color/login_background</item>
+        <item name="colorPrimary">@color/login_primary_button</item>
+        <item name="colorPrimaryVariant">@color/primary_dark_color</item>
+        <item name="android:statusBarColor">@color/status_bar_color</item>
+        <item name="android:navigationBarColor">@color/navigation_bar_color</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+
+    <!-- No Action Bar Theme -->
+    <style name="Theme.KeycloakQRLogin.NoActionBar" parent="Theme.KeycloakQRLogin">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <!-- Custom Action Bar Style -->
+    <style name="ActionBarStyle" parent="Widget.MaterialComponents.ActionBar.Primary">
+        <item name="background">@color/primary_color</item>
+        <item name="titleTextStyle">@style/ActionBarTitleTextStyle</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+
+    <!-- Action Bar Title Text Style -->
+    <style name="ActionBarTitleTextStyle" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Card Styles -->
+    <style name="CardStyle" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/card_background_color</item>
+        <item name="cardCornerRadius">12dp</item>
+        <item name="cardElevation">4dp</item>
+        <item name="cardMaxElevation">8dp</item>
+        <item name="contentPadding">24dp</item>
+    </style>
+
+    <!-- QR Scanner Theme -->
+    <style name="Theme.KeycloakQRLogin.QRScanner" parent="Theme.KeycloakQRLogin">
+        <item name="android:windowBackground">@color/black</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
+    </style>
+
+    <!-- Splash Screen Theme -->
+    <style name="Theme.KeycloakQRLogin.Splash" parent="Theme.KeycloakQRLogin">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">@color/primary_color</item>
+        <item name="android:navigationBarColor">@color/primary_color</item>
+    </style>
+</resources>

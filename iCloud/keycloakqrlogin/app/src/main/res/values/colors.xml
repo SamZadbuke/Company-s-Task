@@ -1,0 +1,103 @@
+<!-- res/values/colors.xml -->
+<resources>
+    <!-- Primary Colors -->
+    <color name="primary_color">#1976D2</color>
+    <color name="primary_dark_color">#1565C0</color>
+    <color name="primary_light_color">#BBDEFB</color>
+    <color name="primary_text">#000000</color>
+    <color name="danger_color">#F80202</color>
+    <color name="secondary_text">#666666</color>
+    <color name="secondary_color">#FF9800</color>
+    <color name="info_background">#E3F2FD</color>
+    <!-- Accent Colors -->
+    <color name="accent_color">#FF5722</color>
+    <color name="accent_dark_color">#E64A19</color>
+    <color name="accent_light_color">#FFCCBC</color>
+
+    <!-- Text Colors -->
+    <color name="text_color">#212121</color>
+    <color name="text_secondary_color">#757575</color>
+    <color name="text_hint_color">#9E9E9E</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- Background Colors -->
+    <color name="background_color">#FAFAFA</color>
+    <color name="card_background_color">#FFFFFF</color>
+    <color name="surface_color">#FFFFFF</color>
+
+    <!-- Input Colors -->
+    <color name="input_text_color">#212121</color>
+    <color name="hint_text_color">#9E9E9E</color>
+    <color name="input_background_color">#FFFFFF</color>
+
+    <!-- Button Colors -->
+    <color name="button_primary_color">#1976D2</color>
+    <color name="button_primary_dark_color">#1565C0</color>
+    <color name="button_text_color">#FFFFFF</color>
+    <color name="button_secondary_color">#FFFFFF</color>
+    <color name="button_secondary_text_color">#1976D2</color>
+
+    <!-- Divider and Border Colors -->
+    <color name="divider_color">#E0E0E0</color>
+    <color name="border_color">#BDBDBD</color>
+
+    <!-- Status Colors -->
+    <color name="success_color">#4CAF50</color>
+    <color name="error_color">#F44336</color>
+    <color name="warning_color">#FF9800</color>
+    <color name="info_color">#2196F3</color>
+
+    <!-- Material Design Colors -->
+    <color name="material_blue_500">#2196F3</color>
+    <color name="material_blue_700">#1976D2</color>
+    <color name="material_red_500">#F44336</color>
+    <color name="material_green_500">#4CAF50</color>
+    <color name="material_orange_500">#FF9800</color>
+
+    <!-- Gray Scale -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="gray_50">#FAFAFA</color>
+    <color name="gray_100">#F5F5F5</color>
+    <color name="gray_200">#EEEEEE</color>
+    <color name="gray_300">#E0E0E0</color>
+    <color name="gray_400">#BDBDBD</color>
+    <color name="gray_500">#9E9E9E</color>
+    <color name="gray_600">#757575</color>
+    <color name="gray_700">#616161</color>
+    <color name="gray_800">#424242</color>
+    <color name="gray_900">#212121</color>
+
+    <!-- Transparent Colors -->
+    <color name="transparent">#00000000</color>
+    <color name="semi_transparent_black">#80000000</color>
+    <color name="semi_transparent_white">#80FFFFFF</color>
+
+    <!-- QR Code Colors -->
+    <color name="qr_code_background">#FFFFFF</color>
+    <color name="qr_code_foreground">#000000</color>
+    <color name="qr_scanner_overlay">#66000000</color>
+
+    <!-- Login Screen Specific Colors -->
+    <color name="login_background">#FAFAFA</color>
+    <color name="login_card_background">#FFFFFF</color>
+    <color name="login_primary_button">#1976D2</color>
+    <color name="login_secondary_button">#FFFFFF</color>
+    <color name="login_text_primary">#212121</color>
+    <color name="login_text_secondary">#757575</color>
+    <color name="login_input_background">#FFFFFF</color>
+    <color name="login_input_border">#E0E0E0</color>
+    <color name="login_input_border_focused">#1976D2</color>
+
+    <!-- Status Bar and Navigation Bar Colors -->
+    <color name="status_bar_color">#1565C0</color>
+    <color name="navigation_bar_color">#FFFFFF</color>
+
+    <!-- Ripple Effect Colors -->
+    <color name="ripple_color">#1F1976D2</color>
+    <color name="ripple_color_light">#1F757575</color>
+
+    <!-- Shadow Colors -->
+    <color name="shadow_color">#1F000000</color>
+    <color name="card_shadow_color">#1F000000</color>
+</resources>

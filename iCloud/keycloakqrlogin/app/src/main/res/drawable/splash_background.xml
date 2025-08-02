@@ -1,0 +1,15 @@
+<!-- res/drawable/splash_background.xml -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background color -->
+    <item android:drawable="@color/primary_color" />
+
+    <!-- App logo in center -->
+    <item
+        android:gravity="center"
+        android:width="120dp"
+        android:height="120dp">
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/ic_app_logo" />
+    </item>
+</layer-list>
